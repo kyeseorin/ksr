@@ -12,18 +12,33 @@ body {
   overflow: hidden;
 }
 
-.header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 64px;
-  background: #18324a;
-  color: white;
+/* 뒤로가기 버튼 */
+.back-button {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+
+  padding: 0;
+
+  background: #234563;
+  color: #ffffff;
+
+  border: 1px solid #9db2c4;
+  border-radius: 8px;
+
+  font-size: 25px;
+  font-weight: 400;
+
+  cursor: pointer;
+  box-sizing: border-box;
 }
 
 .header-title {
