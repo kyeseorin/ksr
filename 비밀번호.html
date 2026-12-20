@@ -467,9 +467,15 @@ body.dark .settings-popup {
   </div>
 
   <div class="form-group">
-    <label>비번(PW)</label>
-    <input id="passwordInput" type="text" placeholder="필수: PW">
-  </div>
+  <label>비번(PW)</label>
+  <input
+    id="passwordInput"
+    type="text"
+    list="passwordOptions"
+    placeholder="필수: PW"
+    autocomplete="off">
+  <datalist id="passwordOptions"></datalist>
+</div>
 
   <div class="form-group">
     <label>비고</label>
@@ -572,7 +578,16 @@ async function loadData() {
 
     records = result.data || [];
 
-    renderList();
+// 비밀번호 추천 목록 표시
+const passwordOptions =
+  document.getElementById("passwordOptions");
+
+passwordOptions.innerHTML =
+  (result.passwordOptions || []).map(value =>
+    `<option value="${escapehtml(value)}"></option>`
+  ).join("");
+
+renderList();
 
   } catch (error) {
 
