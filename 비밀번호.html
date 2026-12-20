@@ -223,7 +223,16 @@ button {
   color: #34495e;
   font-size: 13px;
 }
-
+  
+.card-bottom-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e9ed;
+}
+  
 .info-row {
   display: flex;
   align-items: flex-start;
@@ -659,6 +668,8 @@ function escapehtml(value) {
 
 }
 
+
+
 // 목록 표시
 function renderList() {
 
@@ -666,85 +677,44 @@ function renderList() {
     document.getElementById("searchInput").value
       .trim().toLowerCase();
 
-const filtered = records
-  .filter(item => {
-
-    return [
-      item.site,
-      item.id,
-      item.password,
-      item.memo,
-      item.siteUrl
-    ].some(value =>
-      String(value || "").toLowerCase().includes(keyword)
+  const filtered = records
+    .filter(item => {
+      return [
+        item.site,
+        item.id,
+        item.password,
+        item.memo,
+        item.siteUrl
+      ].some(value =>
+        String(value || "").toLowerCase().includes(keyword)
+      );
+    })
+    .sort((a, b) =>
+      String(a.site || "").localeCompare(
+        String(b.site || ""), "ko"
+      )
     );
-
-  })
-  .sort((a, b) =>
-    String(a.site || "").localeCompare(
-      String(b.site || ""),
-      "ko"
-    )
-  );
 
   document.getElementById("count").textContent =
     "전체 " + records.length + "개 · 검색 " +
     filtered.length + "개";
 
   if (filtered.length === 0) {
-
     document.getElementById("list").innerHTML =
       '<div class="empty">기록이 없습니다.</div>';
-
     return;
   }
 
-   document.getElementById("list").innerHTML =
+  document.getElementById("list").innerHTML =
     filtered.map(item => {
 
       return `
         <div class="card">
 
           <div class="card-top">
-
             <div class="site-name">
               ${escapehtml(item.site)}
             </div>
-            
-// 일반 정보 행
-function makeInfo(label, value, type) {
-
-  if (!value) return "";
-
-  let displayValue = escapehtml(value);
-
-  if (type === "siteUrl") {
-    const url = /^https?:\/\//i.test(String(value))
-      ? String(value)
-      : "https://" + String(value);
-
-    displayValue = `
-      <a href="${escapehtml(url)}"
-         target="_blank"
-         rel="noopener noreferrer"
-         style="color:#2675b9;text-decoration:underline;">
-        ${escapehtml(value)}
-      </a>
-    `;
-  }
-
-  return `
-    <div class="info-row">
-
-      <div class="info-label">${label}</div>
-
-      <div class="info-value">
-        ${displayValue}
-      </div>
-
-    </div>
-  `;
-}
           </div>
 
           ${makeInfo("아이디", item.id, "id")}
@@ -773,7 +743,6 @@ function makeInfo(label, value, type) {
       `;
 
     }).join("");
-
 }
 
 // 일반 정보 행
@@ -781,23 +750,30 @@ function makeInfo(label, value, type) {
 
   if (!value) return "";
 
+  let displayValue = escapehtml(value);
+
+  if (type === "siteUrl") {
+
+    const url = /^https?:\/\//i.test(String(value))
+      ? String(value)
+      : "https://" + String(value);
+
+    displayValue = `
+      <a href="${escapehtml(url)}"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="color:#2675b9;text-decoration:underline;">
+        ${escapehtml(value)}
+      </a>
+    `;
+  }
+
   return `
     <div class="info-row">
-
       <div class="info-label">${label}</div>
-
-      <div class="info-value">
-        ${escapehtml(value)}
-      </div>
-
-      <button class="copy-button"
-        onclick="copyText(${JSON.stringify(String(value))})">
-        복사
-      </button>
-
+      <div class="info-value">${displayValue}</div>
     </div>
   `;
-
 }
 
 // 비밀번호 항상 실제 내용 표시
@@ -807,13 +783,10 @@ function makePassword(item) {
 
   return `
     <div class="info-row">
-
       <div class="info-label">비번</div>
-
       <div class="info-value password-value">
         ${escapehtml(item.password)}
       </div>
-
     </div>
   `;
 }
@@ -926,9 +899,9 @@ function showEntryPage() {
     "none";
 
 document.querySelector(".bottom-bar").classList.add("entry-mode");
-
 document.getElementById("entryPage").scrollTop = 0;
-
+document.getElementById("primaryBottomButton").onclick = saveRecord;
+document.getElementById("secondaryBottomButton").onclick = showMainList;
 }
   
 // 목록 화면 표시
