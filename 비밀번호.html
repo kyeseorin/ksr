@@ -828,9 +828,6 @@ function openAdd() {
 
   clearForm();
 
-  document.getElementById("entryTitle").textContent =
-    "사이트 추가";
-
   showEntryPage();
 
 }
@@ -843,9 +840,6 @@ function openEdit(row) {
   if (!item) return;
 
   editingRow = row;
-
-  document.getElementById("entryTitle").textContent =
-    "사이트 수정";
 
   document.getElementById("siteInput").value =
     item.site || "";
