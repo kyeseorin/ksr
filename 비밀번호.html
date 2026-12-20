@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18324a">
 <title>비밀번호</title>
 
@@ -18,30 +18,80 @@ body {
     "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   background: #f4f6f8;
   color: #253443;
-  padding-bottom: 30px;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .header {
-  height: 64px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   background: #18324a;
   color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  padding: calc(env(safe-area-inset-top) + 6px) 12px 10px;
 }
 
-.header h1 {
+.head-inner {
+  position: relative;
+  max-width: 760px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #9db2c4;
+  border-radius: 10px;
+  background: #234563;
+  color: white;
   font-size: 25px;
-  font-weight: 700;
+}
+
+.header-search {
+  max-width: 700px;
+  margin: 8px auto 0;
+}
+
+.header-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
 }
 
 .container {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 15px 12px;
+  width: min(100% - 24px, 700px);
+  margin: calc(110px + env(safe-area-inset-top)) auto 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 0 calc(80px + env(safe-area-inset-bottom));
 }
 
 .search-area {
@@ -283,28 +333,165 @@ button {
     font-size: 14px;
   }
 }
+
+  /* 하단 고정 버튼 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: calc(66px + env(safe-area-inset-bottom));
+  padding: 0 16px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #18324a;
+  border-top: 1px solid #ffffff40;
+}
+
+.bottom-bar button {
+  flex: 1;
+  max-width: 340px;
+  height: 46px;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  background: #ffffff19;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* 설정창 */
+.settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #0009;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.settings-overlay.open {
+  display: flex;
+}
+
+.settings-popup {
+  width: 100%;
+  max-width: 420px;
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: white;
+  color: #253443;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.settings-header button {
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+.settings-theme-row {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-theme-row button {
+  flex: 1;
+  min-height: 45px;
+  border-radius: 10px;
+  border: 1px solid #d5dce3;
+  background: #edf1f5;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.close-settings-bottom {
+  width: 100%;
+  height: 44px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #18324a;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 어두운 화면 */
+body.dark {
+  background: #101820;
+  color: #edf3f8;
+}
+
+body.dark .card,
+body.dark .modal-box {
+  background: #1b2833;
+  color: #edf3f8;
+}
+
+body.dark .site-name {
+  color: #8fc5ed;
+}
+
+body.dark .info-label,
+body.dark .memo-value {
+  color: #aab8c5;
+}
+
+body.dark .settings-popup {
+  background: #1b2833;
+  color: #edf3f8;
+}
+  
 </style>
 </head>
 
 <body>
 
 <header class="header">
-  <h1>비밀번호</h1>
-</header>
 
-<main class="container">
+  <div class="head-inner">
 
-  <div class="search-area">
+    <button class="icon-btn"
+      onclick="history.back()"
+      aria-label="뒤로가기">
+      ‹
+    </button>
+
+    <div class="brand">비밀번호</div>
+
+    <button class="icon-btn"
+      onclick="openSettings()"
+      aria-label="설정">
+      ⚙
+    </button>
+
+  </div>
+
+  <div class="header-search">
     <input
       type="search"
       id="searchInput"
       placeholder="사이트 검색"
       oninput="renderList()"
     >
-    <button class="add-button" onclick="openAdd()">
-      + 추가
-    </button>
   </div>
+
+</header>
+
+<main class="container">
 
   <div class="count" id="count">불러오는 중...</div>
 
@@ -313,6 +500,18 @@ button {
   </div>
 
 </main>
+
+  <div class="bottom-bar">
+
+  <button onclick="openAdd()">
+    + 추가
+  </button>
+
+  <button onclick="showMainList()">
+    확인
+  </button>
+
+</div>
 
 <!-- 추가 및 수정 창 -->
 
@@ -342,7 +541,15 @@ button {
       <label>비고</label>
       <textarea id="memoInput" placeholder="추가 메모"></textarea>
     </div>
-
+    
+    <div class="form-group">
+      <label>사이트 주소 (E열) · 선택사항</label>
+      <input
+       id="siteUrlInput"
+       type="url"
+       placeholder="사이트 주소">
+    </div>
+    
     <div class="modal-buttons">
       <button class="cancel-button" onclick="closeModal()">
         취소
