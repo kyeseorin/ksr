@@ -18,10 +18,18 @@
 </head>
 <body>
 
-  <header class="header">
-  <div class="header-title">재방문</div>
-  <button class="setting-button" id="settingButton" aria-label="설정">⚙️</button>
+<header class="header">
 
+  <!-- 홈으로 이동 -->
+  <button
+    type="button"
+    class="top-button back-button"
+    onclick="window.location.replace('./index.html')"
+    aria-label="홈으로">‹</button>
+
+  <div class="header-title">재방문</div>
+
+  <button class="setting-button" id="settingButton" aria-label="설정">⚙️</button>
 <div class="record-settings-panel" id="settingsPanel">
 
   <div class="record-theme-row">
