@@ -132,8 +132,9 @@ body {
 }
 
 .entry-page .form-group textarea {
-  min-height: 85px;
-  resize: vertical;
+  height: 48px;
+  min-height: 48px;
+  resize: none;
 }
 
 body.dark .entry-title,
@@ -333,6 +334,16 @@ button {
   font-weight: 700;
 }
 
+  /* 입력 화면에서는 저장 버튼 하나만 표시 */
+.bottom-bar.entry-mode #secondaryBottomButton {
+  display: none;
+}
+
+.bottom-bar.entry-mode #primaryBottomButton {
+  max-width: none;
+  width: 100%;
+}
+  
 /* 설정창 */
 .settings-overlay {
   display: none;
@@ -453,8 +464,6 @@ body.dark .settings-popup {
 
 <!-- 사이트 추가 및 수정 화면 -->
 <main class="container entry-page" id="entryPage" style="display:none;">
-
-  <div class="entry-title" id="entryTitle">사이트 추가</div>
 
   <div class="form-group">
     <label>사이트</label>
@@ -866,25 +875,18 @@ function showEntryPage() {
   document.getElementById("searchInput").parentElement.style.display =
     "none";
 
-  document.querySelector(".brand").textContent =
-    document.getElementById("entryTitle").textContent;
+  document.querySelector(".bottom-bar").classList.add("entry-mode");
 
   document.getElementById("primaryBottomButton").textContent =
     "저장";
 
-  document.getElementById("secondaryBottomButton").textContent =
-    "취소";
-
   document.getElementById("primaryBottomButton").onclick =
     saveRecord;
-
-  document.getElementById("secondaryBottomButton").onclick =
-    showMainList;
 
   document.getElementById("entryPage").scrollTop = 0;
 
 }
-
+  
 // 목록 화면 표시
 function showMainList() {
 
@@ -894,8 +896,7 @@ function showMainList() {
   document.getElementById("searchInput").parentElement.style.display =
     "block";
 
-  document.querySelector(".brand").textContent =
-    "비밀번호";
+  document.querySelector(".bottom-bar").classList.remove("entry-mode");
 
   document.getElementById("primaryBottomButton").textContent =
     "추가";
