@@ -242,16 +242,39 @@ button {
 }
 
 .info-label {
-  width: 65px;
   flex-shrink: 0;
   color: #74808b;
 }
 
 .info-value {
-  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+/* 아이디와 비밀번호 */
+.side-value-row {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.side-value-row .info-value {
+  text-align: right;
+  flex: 1;
+}
+
+/* 사이트 주소 */
+.site-url-row {
+  display: block;
+}
+
+.site-url-row .info-label {
+  margin-bottom: 4px;
+}
+
+.site-url-row .info-value {
+  text-align: left;
+  width: 100%;
 }
 
 .copy-button {
@@ -766,10 +789,17 @@ function makeInfo(label, value, type) {
         ${escapehtml(value)}
       </a>
     `;
+
+    return `
+      <div class="info-row site-url-row">
+        <div class="info-label">${label}</div>
+        <div class="info-value">${displayValue}</div>
+      </div>
+    `;
   }
 
   return `
-    <div class="info-row">
+    <div class="info-row side-value-row">
       <div class="info-label">${label}</div>
       <div class="info-value">${displayValue}</div>
     </div>
@@ -782,7 +812,7 @@ function makePassword(item) {
   if (!item.password) return "";
 
   return `
-    <div class="info-row">
+    <div class="info-row side-value-row">
       <div class="info-label">비번</div>
       <div class="info-value password-value">
         ${escapehtml(item.password)}
