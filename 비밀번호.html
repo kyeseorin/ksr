@@ -334,16 +334,7 @@ button {
   font-weight: 700;
 }
 
-  /* 입력 화면에서는 저장 버튼 하나만 표시 */
-.bottom-bar.entry-mode #secondaryBottomButton {
-  display: none;
-}
-
-.bottom-bar.entry-mode #primaryBottomButton {
-  max-width: none;
-  width: 100%;
-}
-  
+ 
 /* 설정창 */
 .settings-overlay {
   display: none;
@@ -434,7 +425,20 @@ body.dark .settings-popup {
   background: #1b2833;
   color: #edf3f8;
 }
-  
+
+/* 입력 화면 저장 버튼 */
+.entry-save-button {
+  width: 100%;
+  height: 48px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #18324a;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+}
+
 </style>
 </head>
 
@@ -491,10 +495,13 @@ body.dark .settings-popup {
     <textarea id="memoInput" placeholder="선택 사항"></textarea>
   </div>
 
-  <div class="form-group">
+    <div class="form-group">
     <label>사이트 주소</label>
     <input id="siteUrlInput" type="url" placeholder="선택 사항">
   </div>
+
+  <button type="button" class="entry-save-button"
+    onclick="saveRecord()">저장</button>
 
 </main>
 
