@@ -417,7 +417,7 @@ function request(params) {
 // 데이터 불러오기
 async function loadData() {
 
-  document.getElementById("list").innerHTML =
+ document.getElementById("list").innerHTML =
     '<div class="loading">기록을 불러오고 있습니다.</div>';
 
   try {
@@ -438,7 +438,7 @@ async function loadData() {
 
     document.getElementById("list").innerHTML =
       '<div class="empty">데이터를 불러오지 못했습니다.<br>' +
-      escapeHtml(error.message) + '</div>';
+      escapehtml(error.message) + '</div>';
 
     document.getElementById("count").textContent =
       "연결 오류";
@@ -446,8 +446,8 @@ async function loadData() {
   }
 }
 
-// HTML 특수문자 처리
-function escapeHtml(value) {
+// html 특수문자 처리
+function escapehtml(value) {
 
   return String(value ?? "").replace(/[&<>"']/g, function(char) {
     return {
@@ -493,7 +493,7 @@ function renderList() {
     return;
   }
 
-  document.getElementById("list").innerHTML =
+   document.getElementById("list").innerHTML =
     filtered.map(item => {
 
       return `
@@ -502,7 +502,7 @@ function renderList() {
           <div class="card-top">
 
             <div class="site-name">
-              ${escapeHtml(item.site)}
+              ${escapehtml(item.site)}
             </div>
 
             <div class="actions">
@@ -545,7 +545,7 @@ function makeInfo(label, value, type) {
       <div class="info-label">${label}</div>
 
       <div class="info-value">
-        ${escapeHtml(value)}
+        ${escapehtml(value)}
       </div>
 
       <button class="copy-button"
