@@ -623,9 +623,10 @@ function renderList() {
     document.getElementById("searchInput").value
       .trim().toLowerCase();
 
-  const filtered = records.filter(item => {
+const filtered = records
+  .filter(item => {
 
-     return [
+    return [
       item.site,
       item.id,
       item.password,
@@ -635,7 +636,13 @@ function renderList() {
       String(value || "").toLowerCase().includes(keyword)
     );
 
-  });
+  })
+  .sort((a, b) =>
+    String(a.site || "").localeCompare(
+      String(b.site || ""),
+      "ko"
+    )
+  );
 
   document.getElementById("count").textContent =
     "전체 " + records.length + "개 · 검색 " +
