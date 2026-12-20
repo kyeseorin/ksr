@@ -1,1 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#18324a">
+<title>비밀번호</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: #f4f6f8;
+  color: #253443;
+  padding-bottom: 30px;
+}
+
+.header {
+  height: 64px;
+  background: #18324a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 15px 12px;
+}
+
+.search-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.add-button {
+  background: #18324a;
+  color: white;
+  padding: 0 17px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.count {
+  font-size: 13px;
+  color: #687786;
+  margin: 12px 3px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.site-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #18324a;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action-button {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #edf1f5;
+  color: #34495e;
+  font-size: 13px;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.info-label {
+  width: 65px;
+  flex-shrink: 0;
+  color: #74808b;
+}
+
+.info-value {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.copy-button {
+  margin-left: 7px;
+  padding: 3px 8px;
+  background: #edf1f5;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #34495e;
+  flex-shrink: 0;
+}
+
+.password-value {
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.memo-value {
+  color: #536577;
+}
+
+.empty {
+  text-align: center;
+  padding: 45px 10px;
+  color: #89939d;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px 10px;
+  color: #687786;
+}
+
+/* 입력 창 */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.5);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 15px;
+  padding: 20px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  margin-bottom: 13px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5dce3;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  color: #253443;
+}
+
+.form-group textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  height: 45px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cancel-button {
+  background: #e9edf1;
+  color: #34495e;
+}
+
+.save-button {
+  background: #18324a;
+  color: white;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #263b4e;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  display: none;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .site-name {
+    font-size: 17px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .info-row {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>비밀번호</h1>
+</header>
+
+<main class="container">
+
+  <div class="search-area">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="사이트 검색"
+      oninput="renderList()"
+    >
+    <button class="add-button" onclick="openAdd()">
+      + 추가
+    </button>
+  </div>
+
+  <div class="count" id="count">불러오는 중...</div>
+
+  <div id="list">
+    <div class="loading">기록을 불러오고 있습니다.</div>
+  </div>
+
+</main>
+
+<!-- 추가 및 수정 창 -->
+
+<div class="modal" id="editModal">
+  <div class="modal-box">
+
+    <div class="modal-title" id="modalTitle">
+      사이트 추가
+    </div>
+
+    <div class="form-group">
+      <label>사이트</label>
+      <input id="siteInput" placeholder="사이트 이름">
+    </div>
+
+    <div class="form-group">
+      <label>아이디</label>
+      <input id="idInput" placeholder="아이디">
+    </div>
+
+    <div class="form-group">
+      <label>비번</label>
+      <input id="passwordInput" placeholder="비밀번호 기록">
+    </div>
+
+    <div class="form-group">
+      <label>비고</label>
+      <textarea id="memoInput" placeholder="추가 메모"></textarea>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="cancel-button" onclick="closeModal()">
+        취소
+      </button>
+      <button class="save-button" onclick="saveRecord()">
+        저장
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// 구글 Apps Script 주소
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyfk9wJgWoID7v5UA6rKJDHS9oCicEJfNn5oA0nY-KuzC8As_yUWryvo8jVaaerKwQg/exec";
+
+// 전체 데이터
+let records = [];
+
+// 수정 중인 행
+let editingRow = null;
+
+// JSONP 요청
+function request(params) {
+
+  return new Promise((resolve, reject) => {
+
+    const callback =
+      "passwordCallback_" +
+      Date.now() + "_" +
+      Math.floor(Math.random() * 100000);
+
+    const script = document.createElement("script");
+
+    const query = new URLSearchParams({
+      ...params,
+      callback: callback
+    });
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("서버 응답 시간이 초과되었습니다."));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callback];
+      script.remove();
+    }
+
+    window[callback] = function(result) {
+      cleanup();
+      resolve(result);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("서버 연결에 실패했습니다."));
+    };
+
+    script.src = SCRIPT_URL + "?" + query.toString();
+
+    document.body.appendChild(script);
+
+  });
+}
+
+// 데이터 불러오기
+async function loadData() {
+
+  document.getElementById("list").innerHTML =
+    '<div class="loading">기록을 불러오고 있습니다.</div>';
+
+  try {
+
+    const result = await request({
+      action: "list"
+    });
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    records = result.data || [];
+
+    renderList();
+
+  } catch (error) {
+
+    document.getElementById("list").innerHTML =
+      '<div class="empty">데이터를 불러오지 못했습니다.<br>' +
+      escapeHtml(error.message) + '</div>';
+
+    document.getElementById("count").textContent =
+      "연결 오류";
+
+  }
+}
+
+// HTML 특수문자 처리
+function escapeHtml(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+
+}
+
+// 목록 표시
+function renderList() {
+
+  const keyword =
+    document.getElementById("searchInput").value
+      .trim().toLowerCase();
+
+  const filtered = records.filter(item => {
+
+    return [
+      item.site,
+      item.id,
+      item.password,
+      item.memo
+    ].some(value =>
+      String(value || "").toLowerCase().includes(keyword)
+    );
+
+  });
+
+  document.getElementById("count").textContent =
+    "전체 " + records.length + "개 · 검색 " +
+    filtered.length + "개";
+
+  if (filtered.length === 0) {
+
+    document.getElementById("list").innerHTML =
+      '<div class="empty">기록이 없습니다.</div>';
+
+    return;
+  }
+
+  document.getElementById("list").innerHTML =
+    filtered.map(item => {
+
+      return `
+        <div class="card">
+
+          <div class="card-top">
+
+            <div class="site-name">
+              ${escapeHtml(item.site)}
+            </div>
+
+            <div class="actions">
+
+              <button class="action-button"
+                onclick="openEdit(${item.row})">
+                수정
+              </button>
+
+              <button class="action-button"
+                onclick="deleteRecord(${item.row})">
+                삭제
+              </button>
+
+            </div>
+
+          </div>
+
+          ${makeInfo("아이디", item.id, "id")}
+
+          ${makePassword(item)}
+
+          ${item.memo ? makeInfo("비고", item.memo, "memo") : ""}
+
+        </div>
+      `;
+
+    }).join("");
+
+}
+
+// 일반 정보 행
+function makeInfo(label, value, type) {
+
+  if (!value) return "";
+
+  return `
+    <div class="info-row">
+
+      <div class="info-label">${label}</div>
+
+      <div class="info-value">
+        ${escapeHtml(value)}
+      </div>
+
+      <button class="copy-button"
+        onclick="copyText(${JSON.stringify(String(value))})">
+        복사
+      </button>
+
+    </div>
+  `;
+
+}
+
+// 비밀번호 행
+function makePassword(item) {
+
+  if (!item.password) return "";
+
+  return `
+    <div class="info-row">
+
+      <div class="info-label">비번</div>
+
+      <div class="info-value password-value"
+        id="password-${item.row}">
+        ••••••••
+      </div>
+
+      <button class="copy-button"
+        onclick="togglePassword(${item.row}, ${JSON.stringify(String(item.password))})">
+        보기
+      </button>
+
+      <button class="copy-button"
+        onclick="copyText(${JSON.stringify(String(item.password))})">
+        복사
+      </button>
+
+    </div>
+  `;
+
+}
+
+// 비밀번호 표시/숨김
+function togglePassword(row, password) {
+
+  const element =
+    document.getElementById("password-" + row);
+
+  if (!element) return;
+
+  const button = element.parentElement.querySelector(".copy-button");
+
+  if (element.dataset.visible === "true") {
+
+    element.textContent = "••••••••";
+    element.dataset.visible = "false";
+    button.textContent = "보기";
+
+  } else {
+
+    element.textContent = password;
+    element.dataset.visible = "true";
+    button.textContent = "숨김";
+
+  }
+
+}
+
+// 복사
+async function copyText(value) {
+
+  try {
+
+    await navigator.clipboard.writeText(value);
+    showToast("복사되었습니다.");
+
+  } catch (error) {
+
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const success = document.execCommand("copy");
+    textarea.remove();
+
+    showToast(success ? "복사되었습니다." : "복사에 실패했습니다.");
+
+  }
+
+}
+
+// 추가 창
+function openAdd() {
+
+  editingRow = null;
+
+  document.getElementById("modalTitle").textContent =
+    "사이트 추가";
+
+  clearForm();
+
+  document.getElementById("editModal").classList.add("show");
+
+}
+
+// 수정 창
+function openEdit(row) {
+
+  const item = records.find(record => record.row === row);
+
+  if (!item) return;
+
+  editingRow = row;
+
+  document.getElementById("modalTitle").textContent =
+    "사이트 수정";
+
+  document.getElementById("siteInput").value =
+    item.site || "";
+
+  document.getElementById("idInput").value =
+    item.id || "";
+
+  document.getElementById("passwordInput").value =
+    item.password || "";
+
+  document.getElementById("memoInput").value =
+    item.memo || "";
+
+  document.getElementById("editModal").classList.add("show");
+
+}
+
+// 입력창 초기화
+function clearForm() {
+
+  document.getElementById("siteInput").value = "";
+  document.getElementById("idInput").value = "";
+  document.getElementById("passwordInput").value = "";
+  document.getElementById("memoInput").value = "";
+
+}
+
+// 창 닫기
+function closeModal() {
+
+  document.getElementById("editModal").classList.remove("show");
+
+}
+
+// 추가 및 수정 저장
+async function saveRecord() {
+
+  const site =
+    document.getElementById("siteInput").value.trim();
+
+  const id =
+    document.getElementById("idInput").value.trim();
+
+  const password =
+    document.getElementById("passwordInput").value.trim();
+
+  const memo =
+    document.getElementById("memoInput").value.trim();
+
+  if (!site) {
+
+    alert("사이트 이름을 입력해 주세요.");
+    document.getElementById("siteInput").focus();
+    return;
+
+  }
+
+  const params = {
+
+    action: editingRow ? "update" : "add",
+    site: site,
+    id: id,
+    password: password,
+    memo: memo
+
+  };
+
+  if (editingRow) {
+    params.row = editingRow;
+  }
+
+  const button =
+    document.querySelector(".save-button");
+
+  button.disabled = true;
+  button.textContent = "저장 중...";
+
+  try {
+
+    const result = await request(params);
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    closeModal();
+
+    showToast(result.message);
+
+    await loadData();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "저장";
+
+  }
+
+}
+
+// 삭제
+async function deleteRecord(row) {
+
+  const item = records.find(record => record.row === row);
+
+  if (!item) return;
+
+  if (!confirm(
+    '"' + item.site + '" 기록을 삭제하시겠습니까?'
+  )) return;
+
+  try {
+
+    const result = await request({
+      action: "delete",
+      row: row
+    });
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    showToast(result.message);
+
+    await loadData();
+
+  } catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+// 알림
+function showToast(message) {
+
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+
+}
+
+// 최초 실행
+document.addEventListener("DOMContentLoaded", loadData);
+
+</script>
+
+</body>
+</html>
 
