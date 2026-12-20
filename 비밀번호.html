@@ -710,21 +710,41 @@ const filtered = records
             <div class="site-name">
               ${escapehtml(item.site)}
             </div>
+            
+// 일반 정보 행
+function makeInfo(label, value, type) {
 
-            <div class="actions">
+  if (!value) return "";
 
-              <button class="action-button"
-                onclick="openEdit(${item.row})">
-                수정
-              </button>
+  let displayValue = escapehtml(value);
 
-              <button class="action-button"
-                onclick="deleteRecord(${item.row})">
-                삭제
-              </button>
+  if (type === "siteUrl") {
+    const url = /^https?:\/\//i.test(String(value))
+      ? String(value)
+      : "https://" + String(value);
 
-            </div>
+    displayValue = `
+      <a href="${escapehtml(url)}"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="color:#2675b9;text-decoration:underline;">
+        ${escapehtml(value)}
+      </a>
+    `;
+  }
 
+  return `
+    <div class="info-row">
+
+      <div class="info-label">${label}</div>
+
+      <div class="info-value">
+        ${displayValue}
+      </div>
+
+    </div>
+  `;
+}
           </div>
 
           ${makeInfo("아이디", item.id, "id")}
@@ -734,6 +754,20 @@ const filtered = records
           ${item.memo ? makeInfo("비고", item.memo, "memo") : ""}
 
           ${item.siteUrl ? makeInfo("사이트 주소", item.siteUrl, "siteUrl") : ""}
+
+          <div class="card-bottom-actions">
+
+            <button class="action-button"
+              onclick="openEdit(${item.row})">
+              ✏️ 수정
+            </button>
+
+            <button class="action-button"
+              onclick="deleteRecord(${item.row})">
+              🗑️ 삭제
+            </button>
+
+          </div>
 
         </div>
       `;
@@ -766,7 +800,7 @@ function makeInfo(label, value, type) {
 
 }
 
-// 비밀번호 행
+// 비밀번호 항상 실제 내용 표시
 function makePassword(item) {
 
   if (!item.password) return "";
@@ -776,24 +810,12 @@ function makePassword(item) {
 
       <div class="info-label">비번</div>
 
-      <div class="info-value password-value"
-        id="password-${item.row}">
-        ••••••••
+      <div class="info-value password-value">
+        ${escapehtml(item.password)}
       </div>
-
-      <button class="copy-button"
-        onclick="togglePassword(${item.row}, ${JSON.stringify(String(item.password))})">
-        보기
-      </button>
-
-      <button class="copy-button"
-        onclick="copyText(${JSON.stringify(String(item.password))})">
-        복사
-      </button>
 
     </div>
   `;
-
 }
 
 // 비밀번호 표시/숨김
