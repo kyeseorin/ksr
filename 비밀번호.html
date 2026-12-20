@@ -316,17 +316,31 @@ button {
   padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-around;
   background: #18324a;
   border-top: 1px solid #ffffff40;
 }
 
+/* 추가·확인 버튼 */
+.bottom-bar button {
+  width: 40%;
+  height: 44px;
+  border-radius: 9px;
+  background: transparent;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+
+/* 버튼을 누를 때 색상 변화 */
+.bottom-bar button:active {
+  background: #426B8C;
+}
+
 /* 가운데 얇은 실선 */
 .bottom-line {
-  width: 100px;
-  height: 4px;
-  border-radius: 10px;
-  background: #ffffff;
+  display: none;
 }
  
 /* =========================
@@ -519,7 +533,15 @@ body.dark .record-theme-btn.active {
 </main>
 
 <div class="bottom-bar">
+
+  <button id="primaryBottomButton"
+    onclick="openAdd()">추가</button>
+
+  <button id="secondaryBottomButton"
+    onclick="showMainList()">확인</button>
+
   <div class="bottom-line"></div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -881,15 +903,9 @@ function showEntryPage() {
   document.getElementById("searchInput").parentElement.style.display =
     "none";
 
-  document.querySelector(".bottom-bar").classList.add("entry-mode");
+document.querySelector(".bottom-bar").classList.add("entry-mode");
 
-  document.getElementById("primaryBottomButton").textContent =
-    "저장";
-
-  document.getElementById("primaryBottomButton").onclick =
-    saveRecord;
-
-  document.getElementById("entryPage").scrollTop = 0;
+document.getElementById("entryPage").scrollTop = 0;
 
 }
   
