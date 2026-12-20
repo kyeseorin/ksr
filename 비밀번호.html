@@ -996,11 +996,11 @@ async function saveRecord() {
     params.row = editingRow;
   }
 
-  const button =
-    document.getElementById("primaryBottomButton");
+ const button =
+  document.querySelector(".entry-save-button");
 
-  button.disabled = true;
-  button.textContent = "저장 중...";
+button.disabled = true;
+button.textContent = "저장 중...";
 
   try {
 
