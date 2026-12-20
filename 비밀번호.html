@@ -335,95 +335,92 @@ button {
 }
 
  
-/* 설정창 */
-.settings-overlay {
+/* =========================
+   설정 창 - 밝은 화면
+========================= */
+
+.record-settings-panel {
   display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: #0009;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 235px;
+  padding: 12px;
+  z-index: 2100;
+  background: #ffffff;
+  border: 1px solid #d5dce5;
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(0,0,0,.2);
 }
 
-.settings-overlay.open {
-  display: flex;
+.record-settings-panel.show {
+  display: block;
 }
 
-.settings-popup {
-  width: 100%;
-  max-width: 420px;
-  padding: 22px 20px;
-  border-radius: 18px;
-  background: white;
-  color: #253443;
+.record-theme-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
-.settings-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  font-size: 18px;
+.record-theme-btn,
+.record-font-btn,
+.record-font-size {
+  height: 42px;
+  border: 1px solid #d5dce5;
+  border-radius: 11px;
+  background: #f1f3f6;
+  color: #26384a;
+  font-weight: bold;
 }
 
-.settings-header button {
-  border: 0;
-  background: transparent;
-  font-size: 24px;
+.record-theme-btn {
+  font-size: 14px;
 }
 
-.settings-theme-row {
-  display: flex;
+.record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #e8e2ff;
+  color: #35276d;
+}
+
+.record-font-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
   gap: 8px;
 }
 
-.settings-theme-row button {
-  flex: 1;
-  min-height: 45px;
-  border-radius: 10px;
-  border: 1px solid #d5dce3;
-  background: #edf1f5;
-  font-size: 14px;
-  font-weight: 700;
+.record-font-btn {
+  font-size: 22px;
 }
 
-.close-settings-bottom {
-  width: 100%;
-  height: 44px;
-  margin-top: 20px;
-  border: 0;
-  border-radius: 10px;
-  background: #18324a;
-  color: white;
+.record-font-size {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 15px;
-  font-weight: 700;
 }
 
-/* 어두운 화면 */
-body.dark {
-  background: #101820;
-  color: #edf3f8;
+/* 어두운 화면 설정 창 */
+
+body.dark .record-settings-panel {
+  background: #20242d;
+  border-color: #3a404b;
 }
 
-body.dark .card {
-  background: #1b2833;
-  color: #edf3f8;
+body.dark .record-theme-btn,
+body.dark .record-font-btn,
+body.dark .record-font-size {
+  background: #171b22;
+  border-color: #363c47;
+  color: white;
 }
 
-body.dark .site-name {
-  color: #8fc5ed;
-}
-
-body.dark .info-label,
-body.dark .memo-value {
-  color: #aab8c5;
-}
-
-body.dark .settings-popup {
-  background: #1b2833;
-  color: #edf3f8;
+body.dark .record-theme-btn.active {
+  border-color: #8d7cf5;
+  background: #302b50;
+  color: white;
 }
 
 /* 입력 화면 저장 버튼 */
@@ -452,7 +449,29 @@ body.dark .settings-popup {
       <input type="search" id="searchInput" placeholder="사이트 검색" oninput="renderList()">
     </div>
 
-    <button class="icon-btn" onclick="openSettings()" aria-label="설정">⚙</button>
+   <button class="icon-btn" onclick="openSettings()" aria-label="설정">⚙</button>
+
+<div class="record-settings-panel" id="settingsPanel">
+
+  <div class="record-theme-row">
+    <button type="button" class="record-theme-btn" id="lightTheme">
+      ☀ 밝게
+    </button>
+
+    <button type="button" class="record-theme-btn" id="darkTheme">
+      🌙 어둡게
+    </button>
+  </div>
+
+  <div class="record-font-row">
+    <button type="button" class="record-font-btn" id="fontMinus">−</button>
+
+    <div class="record-font-size" id="fontSizeDisplay">100%</div>
+
+    <button type="button" class="record-font-btn" id="fontPlus">＋</button>
+  </div>
+
+</div>
   </div>
 </header>
 
@@ -1059,6 +1078,82 @@ function showToast(message) {
 
 }
 
+// =========================
+// 설정 기능
+// =========================
+
+const settingsPanel = document.getElementById("settingsPanel");
+const lightTheme = document.getElementById("lightTheme");
+const darkTheme = document.getElementById("darkTheme");
+const fontMinus = document.getElementById("fontMinus");
+const fontPlus = document.getElementById("fontPlus");
+const fontSizeDisplay = document.getElementById("fontSizeDisplay");
+
+let fontSize =
+  Number(localStorage.getItem("passwordFontSize")) || 100;
+
+// 설정 창 열기 / 닫기
+function openSettings() {
+  settingsPanel.classList.toggle("show");
+}
+
+// 화면 테마 적용
+function setTheme(theme) {
+
+  document.body.classList.toggle("dark", theme === "dark");
+
+  lightTheme.classList.toggle("active", theme === "light");
+  darkTheme.classList.toggle("active", theme === "dark");
+
+  localStorage.setItem("passwordTheme", theme);
+}
+
+// 밝게
+lightTheme.addEventListener("click", function() {
+  setTheme("light");
+});
+
+// 어둡게
+darkTheme.addEventListener("click", function() {
+  setTheme("dark");
+});
+
+// 글자 크기 적용
+function updateFontSize() {
+
+  fontSizeDisplay.textContent = fontSize + "%";
+
+  document.querySelectorAll(".container").forEach(function(container) {
+    container.style.zoom = fontSize + "%";
+  });
+
+  localStorage.setItem("passwordFontSize", fontSize);
+}
+
+// 글자 축소
+fontMinus.addEventListener("click", function() {
+
+  if (fontSize > 80) {
+    fontSize -= 10;
+    updateFontSize();
+  }
+
+});
+
+// 글자 확대
+fontPlus.addEventListener("click", function() {
+
+  if (fontSize < 150) {
+    fontSize += 10;
+    updateFontSize();
+  }
+
+});
+
+// 저장된 설정 불러오기
+setTheme(localStorage.getItem("passwordTheme") || "light");
+updateFontSize();
+
 // 최초 실행
 document.addEventListener("DOMContentLoaded", loadData);
 
@@ -1066,4 +1161,3 @@ document.addEventListener("DOMContentLoaded", loadData);
 
 </body>
 </html>
-
