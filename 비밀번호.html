@@ -94,6 +94,60 @@ body {
   padding: 12px 0 calc(80px + env(safe-area-inset-bottom));
 }
 
+  /* 사이트 추가 및 수정 화면 */
+.entry-page {
+  padding-top: 18px;
+}
+
+.entry-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #18324a;
+  margin: 0 0 24px 2px;
+}
+
+.entry-page .form-group {
+  margin-bottom: 19px;
+}
+
+.entry-page .form-group label {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #253443;
+}
+
+.entry-page .form-group input,
+.entry-page .form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid #cbd5df;
+  border-radius: 9px;
+  background: white;
+  color: #253443;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.entry-page .form-group textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+body.dark .entry-title,
+body.dark .entry-page .form-group label {
+  color: #edf3f8;
+}
+
+body.dark .entry-page .form-group input,
+body.dark .entry-page .form-group textarea {
+  background: #253541;
+  border-color: #526575;
+  color: #edf3f8;
+}
+  
 .search-area {
   display: flex;
   gap: 8px;
@@ -219,90 +273,6 @@ button {
   text-align: center;
   padding: 50px 10px;
   color: #687786;
-}
-
-/* 입력 창 */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0,0,0,.5);
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-}
-
-.modal.show {
-  display: flex;
-}
-
-.modal-box {
-  background: white;
-  width: 100%;
-  max-width: 420px;
-  border-radius: 15px;
-  padding: 20px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.modal-title {
-  font-size: 21px;
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-
-.form-group {
-  margin-bottom: 13px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #d5dce3;
-  border-radius: 8px;
-  font-size: 16px;
-  font-family: inherit;
-  color: #253443;
-}
-
-.form-group textarea {
-  min-height: 75px;
-  resize: vertical;
-}
-
-.modal-buttons {
-  display: flex;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.modal-buttons button {
-  flex: 1;
-  height: 45px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.cancel-button {
-  background: #e9edf1;
-  color: #34495e;
-}
-
-.save-button {
-  background: #18324a;
-  color: white;
 }
 
 .toast {
@@ -435,8 +405,7 @@ body.dark {
   color: #edf3f8;
 }
 
-body.dark .card,
-body.dark .modal-box {
+body.dark .card {
   background: #1b2833;
   color: #edf3f8;
 }
@@ -491,7 +460,7 @@ body.dark .settings-popup {
 
 </header>
 
-<main class="container">
+<main class="container" id="mainPage">
 
   <div class="count" id="count">불러오는 중...</div>
 
@@ -501,65 +470,48 @@ body.dark .settings-popup {
 
 </main>
 
-  <div class="bottom-bar">
+<!-- 사이트 추가 및 수정 화면 -->
+<main class="container entry-page" id="entryPage" style="display:none;">
 
-  <button onclick="openAdd()">
-    + 추가
+  <div class="entry-title" id="entryTitle">사이트 추가</div>
+
+  <div class="form-group">
+    <label>사이트</label>
+    <input id="siteInput" type="text" placeholder="필수: 사이트 명">
+  </div>
+
+  <div class="form-group">
+    <label>아이디(ID)</label>
+    <input id="idInput" type="text" placeholder="필수: ID">
+  </div>
+
+  <div class="form-group">
+    <label>비번(PW)</label>
+    <input id="passwordInput" type="text" placeholder="필수: PW">
+  </div>
+
+  <div class="form-group">
+    <label>비고</label>
+    <textarea id="memoInput" placeholder="선택 사항"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>사이트 주소</label>
+    <input id="siteUrlInput" type="url" placeholder="선택 사항">
+  </div>
+
+</main>
+
+<div class="bottom-bar">
+
+  <button id="primaryBottomButton" onclick="handlePrimaryAction()">
+    추가
   </button>
 
-  <button onclick="showMainList()">
+  <button id="secondaryBottomButton" onclick="handleSecondaryAction()">
     확인
   </button>
 
-</div>
-
-<!-- 추가 및 수정 창 -->
-
-<div class="modal" id="editModal">
-  <div class="modal-box">
-
-    <div class="modal-title" id="modalTitle">
-      사이트 추가
-    </div>
-
-    <div class="form-group">
-      <label>사이트</label>
-      <input id="siteInput" placeholder="사이트 이름">
-    </div>
-
-    <div class="form-group">
-      <label>아이디</label>
-      <input id="idInput" placeholder="아이디">
-    </div>
-
-    <div class="form-group">
-      <label>비번</label>
-      <input id="passwordInput" placeholder="비밀번호 기록">
-    </div>
-
-    <div class="form-group">
-      <label>비고</label>
-      <textarea id="memoInput" placeholder="추가 메모"></textarea>
-    </div>
-    
-    <div class="form-group">
-      <label>사이트 주소 (E열) · 선택사항</label>
-      <input
-       id="siteUrlInput"
-       type="url"
-       placeholder="사이트 주소">
-    </div>
-    
-    <div class="modal-buttons">
-      <button class="cancel-button" onclick="closeModal()">
-        취소
-      </button>
-      <button class="save-button" onclick="saveRecord()">
-        저장
-      </button>
-    </div>
-
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -677,11 +629,12 @@ function renderList() {
 
   const filtered = records.filter(item => {
 
-    return [
+     return [
       item.site,
       item.id,
       item.password,
-      item.memo
+      item.memo,
+      item.siteUrl
     ].some(value =>
       String(value || "").toLowerCase().includes(keyword)
     );
@@ -733,6 +686,8 @@ function renderList() {
           ${makePassword(item)}
 
           ${item.memo ? makeInfo("비고", item.memo, "memo") : ""}
+
+          ${item.siteUrl ? makeInfo("사이트 주소", item.siteUrl, "siteUrl") : ""}
 
         </div>
       `;
@@ -845,21 +800,30 @@ async function copyText(value) {
 
 }
 
-// 추가 창
+// 하단 버튼 초기 동작
+function handlePrimaryAction() {
+  openAdd();
+}
+
+function handleSecondaryAction() {
+  showMainList();
+}
+  
+// 추가 화면
 function openAdd() {
 
   editingRow = null;
 
-  document.getElementById("modalTitle").textContent =
-    "사이트 추가";
-
   clearForm();
 
-  document.getElementById("editModal").classList.add("show");
+  document.getElementById("entryTitle").textContent =
+    "사이트 추가";
+
+  showEntryPage();
 
 }
 
-// 수정 창
+// 수정 화면
 function openEdit(row) {
 
   const item = records.find(record => record.row === row);
@@ -868,7 +832,7 @@ function openEdit(row) {
 
   editingRow = row;
 
-  document.getElementById("modalTitle").textContent =
+  document.getElementById("entryTitle").textContent =
     "사이트 수정";
 
   document.getElementById("siteInput").value =
@@ -883,7 +847,66 @@ function openEdit(row) {
   document.getElementById("memoInput").value =
     item.memo || "";
 
-  document.getElementById("editModal").classList.add("show");
+  document.getElementById("siteUrlInput").value =
+    item.siteUrl || "";
+
+  showEntryPage();
+
+}
+
+// 입력 화면 표시
+function showEntryPage() {
+
+  document.getElementById("mainPage").style.display = "none";
+  document.getElementById("entryPage").style.display = "block";
+
+  document.getElementById("searchInput").parentElement.style.display =
+    "none";
+
+  document.querySelector(".brand").textContent =
+    document.getElementById("entryTitle").textContent;
+
+  document.getElementById("primaryBottomButton").textContent =
+    "저장";
+
+  document.getElementById("secondaryBottomButton").textContent =
+    "취소";
+
+  document.getElementById("primaryBottomButton").onclick =
+    saveRecord;
+
+  document.getElementById("secondaryBottomButton").onclick =
+    showMainList;
+
+  document.getElementById("entryPage").scrollTop = 0;
+
+}
+
+// 목록 화면 표시
+function showMainList() {
+
+  document.getElementById("entryPage").style.display = "none";
+  document.getElementById("mainPage").style.display = "block";
+
+  document.getElementById("searchInput").parentElement.style.display =
+    "block";
+
+  document.querySelector(".brand").textContent =
+    "비밀번호";
+
+  document.getElementById("primaryBottomButton").textContent =
+    "추가";
+
+  document.getElementById("secondaryBottomButton").textContent =
+    "확인";
+
+  document.getElementById("primaryBottomButton").onclick =
+    openAdd;
+
+  document.getElementById("secondaryBottomButton").onclick =
+    showMainList;
+
+  editingRow = null;
 
 }
 
@@ -894,13 +917,7 @@ function clearForm() {
   document.getElementById("idInput").value = "";
   document.getElementById("passwordInput").value = "";
   document.getElementById("memoInput").value = "";
-
-}
-
-// 창 닫기
-function closeModal() {
-
-  document.getElementById("editModal").classList.remove("show");
+  document.getElementById("siteUrlInput").value = "";
 
 }
 
@@ -919,22 +936,34 @@ async function saveRecord() {
   const memo =
     document.getElementById("memoInput").value.trim();
 
-  if (!site) {
+  const siteUrl =
+    document.getElementById("siteUrlInput").value.trim();
 
-    alert("사이트 이름을 입력해 주세요.");
+  if (!site) {
+    alert("사이트 명을 입력해 주세요.");
     document.getElementById("siteInput").focus();
     return;
+  }
 
+  if (!id) {
+    alert("아이디(ID)를 입력해 주세요.");
+    document.getElementById("idInput").focus();
+    return;
+  }
+
+  if (!password) {
+    alert("비번(PW)을 입력해 주세요.");
+    document.getElementById("passwordInput").focus();
+    return;
   }
 
   const params = {
-
     action: editingRow ? "update" : "add",
     site: site,
     id: id,
     password: password,
-    memo: memo
-
+    memo: memo,
+    siteUrl: siteUrl
   };
 
   if (editingRow) {
@@ -942,7 +971,7 @@ async function saveRecord() {
   }
 
   const button =
-    document.querySelector(".save-button");
+    document.getElementById("primaryBottomButton");
 
   button.disabled = true;
   button.textContent = "저장 중...";
@@ -955,11 +984,11 @@ async function saveRecord() {
       throw new Error(result.message);
     }
 
-    closeModal();
-
     showToast(result.message);
 
     await loadData();
+
+    showMainList();
 
   } catch (error) {
 
@@ -968,7 +997,10 @@ async function saveRecord() {
   } finally {
 
     button.disabled = false;
-    button.textContent = "저장";
+
+    if (document.getElementById("entryPage").style.display !== "none") {
+      button.textContent = "저장";
+    }
 
   }
 
