@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               viewport-fit=cover">
+
+<meta name="theme-color" content="#18324a">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent">
+      
+<title>전시대 참여자</title>
+<style>
+
+/* =========================================================
+   기본
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #18324a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans KR",
+    sans-serif;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #16222e,
+      #263b4a
+    );
+}
+
+
+/* =========================================================
+   상단
+========================================================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+
+  height: calc(80px + env(safe-area-inset-top));
+
+  box-sizing: border-box;
+
+  padding:
+    calc(10px + env(safe-area-inset-top))
+    20px
+    15px;
+
+  text-align: center;
+
+  background: #18324a !important;
+
+  border-bottom:
+    1px solid #18324a;
+
+  backdrop-filter: none;
+
+  z-index: 1000;
+}
+
+.header h1 {
+  margin: 0;
+  color: #ffffff;
+
+  font-size: 35px;
+  line-height: 35px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+}
+
+.reference-date {
+  margin-top: 3px;
+  color: #ffffff;
+
+  font-size: 17px;
+  line-height: 17px;
+
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   컨테이너
+========================================================= */
+
+.container {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+
+  padding:
+    calc(80px + env(safe-area-inset-top) + 25px)
+    20px
+    70px;
+}
+
+
+/* =========================================================
+   버튼
+========================================================= */
+
+.actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-bottom: 28px;
+}
+
+.action-button {
+  border: none;
+
+  border-radius: 10px;
+
+  padding:
+    11px 18px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  color: #ffffff;
+
+  background:
+    rgba(255,255,255,0.12);
+
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+
+.action-button:hover {
+  background:
+    rgba(255,255,255,0.20);
+}
+
+.action-button:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================================
+   섹션
+========================================================= */
+
+.section {
+  margin-bottom: 42px;
+}
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+
+  padding-bottom: 12px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.15);
+}
+
+.section-title h2 {
+  margin: 0;
+
+  font-size: 23px;
+
+  font-weight: 700;
+}
+
+.total-count {
+  padding:
+    6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  background:
+    rgba(255,255,255,0.10);
+}
+
+
+/* =========================================================
+   집단 그리드
+========================================================= */
+
+.group-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+
+/* =========================================================
+   카드
+   안내.html과 동일한 테두리 색상 및 5px 두께
+========================================================= */
+
+.group-card,
+.other-card,
+.reference-card {
+  overflow: hidden;
+
+  border-radius: 16px;
+
+  border: 5px solid #3b4e61;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* =========================================================
+   집단 카드 제목
+========================================================= */
+
+.group-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding:
+    14px 16px;
+
+  background:
+    rgba(255,255,255,0.08);
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.08);
+}
+
+.group-name {
+  font-size: 16px;
+
+  font-weight: 700;
+}
+
+.group-count {
+  font-size: 14px;
+
+  opacity: 0.85;
+}
+
+
+/* =========================================================
+   이름 목록
+========================================================= */
+
+.name-list {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 14px;
+
+  min-height: 64px;
+}
+
+.name {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding:
+    8px 12px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  background:
+    rgba(255,255,255,0.09);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+}
+
+
+/* =========================================================
+   빈 데이터
+========================================================= */
+
+.empty-message {
+  width: 100%;
+
+  padding: 18px;
+
+  text-align: center;
+
+  color:
+    rgba(255,255,255,0.55);
+}
+
+
+/* =========================================================
+   참고사항
+========================================================= */
+
+.reference-list {
+  padding:
+    8px 18px;
+}
+
+.reference-item {
+  padding:
+    14px 4px;
+
+  line-height: 1.7;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.08);
+}
+
+.reference-item:last-child {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   로딩 / 오류
+========================================================= */
+
+.loading,
+.error {
+  padding:
+    80px 20px;
+
+  text-align: center;
+
+  color:
+    rgba(255,255,255,0.7);
+}
+
+.error {
+  color:
+    #ffb4b4;
+}
+
+
+/* =========================================================
+   모바일
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .group-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .header h1 {
+    font-size: 35px;
+    line-height: 35px;
+  }
+
+ .container {
+  padding:
+    calc(80px + env(safe-area-inset-top) + 20px)
+    14px
+    60px;
+}
+
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title h2 {
+    font-size: 20px;
+  }
+
+  .action-button {
+    padding:
+      10px 15px;
+  }
+
+}
+
+
+/* =========================================================
+   작은 화면에서 버튼
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .actions {
+    justify-content: space-between;
+  }
+
+  .action-button {
+    flex: 1;
+  }
+
+}
+
+
+/* =========================================================
+   타이틀 왼쪽 뒤로가기
+========================================================= */
+
+.title-back-button {
+  position: absolute;
+  left: 18px;
+  top: 23px;
+  transform: none;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #234563;
+  color: #ffffff;
+
+  padding: 0;
+  font-family: inherit;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+
+  cursor: pointer;
+
+  z-index: 1100;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.title-back-button:hover {
+  background: rgba(255,255,255,0.20);
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   설정 / 밝게·어둡게 / 글자 크기
+========================================================= */
+
+.settings-button {
+  position: absolute;
+  top: 23px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  font-size: 25px;
+  cursor: pointer;
+  color: #ffffff;
+  background: #234563;
+  z-index: 10;
+}
+
+.settings-panel {
+  display: none;
+  position: absolute;
+  top: 66px;
+  right: 18px;
+  width: 220px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(18,31,42,0.97);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  z-index: 20;
+  text-align: left;
+}
+
+.settings-panel.show {
+  display: block;
+}
+
+.settings-title {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.settings-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.settings-row button {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 6px;
+  cursor: pointer;
+  color: #ffffff;
+  background: rgba(255,255,255,0.10);
+  font-size: 13px;
+}
+
+.settings-row button.active {
+  background: rgba(255,255,255,0.22);
+}
+
+.font-size-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.font-size-row button {
+  width: 38px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  background: rgba(255,255,255,0.10);
+  font-size: 16px;
+}
+
+.font-size-value {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   밝게
+   외부 안내 봉사 안내.html 밝은 스타일과 동일한 색상 기준
+========================================================= */
+
+body.light {
+  color: #172331;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #f4f7fa 0%,
+      #dfe8ef 70%
+    );
+}
+
+
+/* =========================================================
+   상단
+   외부 안내 봉사와 동일하게 상단은 남색 유지
+========================================================= */
+
+body.light .header {
+  background: #18324a;
+
+  border-bottom-color: #18324a;
+}
+
+
+/* 상단 제목 / 기준일 */
+
+body.light .header h1,
+body.light .reference-date {
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   본문 섹션 제목
+========================================================= */
+
+body.light .section-title h2 {
+  color: #172331;
+}
+
+
+/* =========================================================
+   인원수
+========================================================= */
+
+body.light .total-count {
+  color: #172331;
+
+  background: #dce6ee;
+}
+
+
+/* =========================================================
+   섹션 구분선
+========================================================= */
+
+body.light .section-title {
+  border-bottom-color: #ccd7e0;
+}
+
+
+/* =========================================================
+   버튼
+========================================================= */
+
+body.light .action-button {
+  color: #172331;
+
+  background: #dce6ee;
+}
+
+
+body.light .action-button:hover {
+  background: #ccd9e3;
+}
+
+
+/* =========================================================
+   집단 카드 / 타 회중 카드 / 참고사항 카드
+========================================================= */
+
+body.light .group-card,
+body.light .other-card,
+body.light .reference-card {
+  border: 5px solid #cbd7e1;
+
+  background: rgba(255, 255, 255, 0.96);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   집단 카드 제목
+========================================================= */
+
+body.light .group-header {
+  background: #dce6ee;
+
+  border-bottom-color: #ccd7e0;
+}
+
+
+/* 집단 이름 */
+
+body.light .group-name {
+  color: #172331;
+}
+
+
+/* 집단별 인원수 */
+
+body.light .group-count {
+  color: #435466;
+}
+
+
+/* =========================================================
+   이름 목록 영역
+========================================================= */
+
+body.light .name-list {
+  background: #f7f9fb;
+}
+
+
+/* 이름 */
+
+body.light .name {
+  color: #172331;
+
+  background: #dce6ee;
+
+  border-color: #ccd7e0;
+}
+
+
+/* =========================================================
+   빈 데이터
+========================================================= */
+
+body.light .empty-message {
+  color: #435466;
+}
+
+
+/* =========================================================
+   로딩 / 오류
+========================================================= */
+
+body.light .loading {
+  color: #435466;
+}
+
+
+body.light .error {
+  color: #8a3030;
+}
+
+
+/* =========================================================
+   참고사항
+========================================================= */
+
+body.light .reference-item {
+  color: #172331;
+
+  border-bottom-color: #ccd7e0;
+}
+
+
+/* =========================================================
+   설정창
+========================================================= */
+
+body.light .settings-panel {
+  background: rgba(255, 255, 255, 0.96);
+
+  border-color: #cbd7e1;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08);
+
+  color: #172331;
+}
+
+
+/* 설정창 제목 */
+
+body.light .settings-title {
+  color: #172331;
+}
+
+
+/* 설정 버튼 */
+
+body.light .settings-row button,
+body.light .font-size-row button {
+  color: #172331;
+
+  background: #dce6ee;
+}
+
+
+/* 설정 버튼 선택 */
+
+body.light .settings-row button.active {
+  background: #ccd9e3;
+}
+
+
+/* 설정 버튼 hover */
+
+body.light .settings-row button:hover,
+body.light .font-size-row button:hover {
+  background: #ccd9e3;
+}
+
+
+/* 글자 크기 */
+
+body.light .font-size-value {
+  color: #172331;
+}
+
+
+/* =========================================================
+   설정 아이콘
+   외부 안내 봉사와 동일하게 남색 버튼 유지
+========================================================= */
+
+body.light .settings-button {
+  background: #234563;
+
+  color: #ffffff;
+}
+
+
+/* 설정 아이콘 hover */
+
+body.light .settings-button:hover {
+  background: #234563;
+}
+
+
+/* =========================================================
+   뒤로가기
+   외부 안내 봉사와 동일하게 남색 버튼 유지
+========================================================= */
+
+body.light .title-back-button {
+  background: #234563;
+
+  color: #ffffff;
+}
+
+
+/* 뒤로가기 hover */
+
+body.light .title-back-button:hover {
+  background: #234563;
+}
+
+/* =========================================================
+   모바일 상단 버튼
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .title-back-button {
+    left: 12px;
+    top: 23px;
+    width: 42px;
+    height: 42px;
+    font-size: 25px;
+  }
+
+  .settings-button {
+    top: 23px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .settings-panel {
+    top: 66px;
+    right: 12px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     상단
+========================================================= -->
+
+<header class="header">
+
+  <button
+    class="title-back-button"
+    onclick="goBack()"
+    aria-label="뒤로가기">
+    ‹
+  </button>
+
+  <h1>
+    전시대 참여자
+  </h1>
+
+  <button
+    class="settings-button"
+    onclick="toggleSettings()"
+    aria-label="설정">
+    ⚙️
+  </button>
+
+  <div id="settingsPanel" class="settings-panel">
+
+    <div class="settings-row">
+      <button id="lightButton" onclick="setTheme('light')">☀️ 밝게</button>
+      <button id="darkButton" onclick="setTheme('dark')">🌙 어둡게</button>
+    </div>
+
+    <div class="font-size-row">
+      <button onclick="changeFontSize(-5)">−</button>
+      <div id="fontSizeValue" class="font-size-value">100%</div>
+      <button onclick="changeFontSize(5)">＋</button>
+    </div>
+
+  </div>
+
+  <div
+    id="referenceDate"
+    class="reference-date">
+    2026.8.30 기준
+  </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     본문
+========================================================= -->
+
+<main class="container">
+
+
+
+  <!-- =======================================================
+       데이터 출력
+  ======================================================= -->
+
+  <div id="app">
+
+    <div class="loading">
+      데이터를 불러오는 중입니다...
+    </div>
+
+  </div>
+
+
+</main>
+
+
+
+<script>
+
+/* =========================================================
+   Apps Script API 주소
+========================================================= */
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxb6HGvrqhY6eWUi9ADZn8Vj67RNQaRia-hpiVFnvrYin8o8lvRJ4GQZoMlZ86-0aHnAA/exec";
+   
+/* =========================================================
+   집단
+========================================================= */
+
+const GROUPS = [
+  "A집단",
+  "B집단",
+  "C집단",
+  "D집단"
+];
+
+
+/* =========================================================
+   시작
+========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function() {
+
+    loadData();
+
+  }
+);
+
+
+/* =========================================================
+   데이터 불러오기
+========================================================= */
+
+async function loadData() {
+
+  const app =
+    document.getElementById("app");
+
+  app.innerHTML = `
+    <div class="loading">
+      데이터를 불러오는 중입니다...
+    </div>
+  `;
+
+
+  try {
+
+    /* -------------------------------------------------------
+       API 호출
+    ------------------------------------------------------- */
+
+    const response =
+      await fetch(
+        API_URL +
+        "?t=" +
+        Date.now()
+      );
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        "서버 응답 오류: " +
+        response.status
+      );
+
+    }
+
+
+    /* -------------------------------------------------------
+       JSON 변환
+    ------------------------------------------------------- */
+
+    const data =
+      await response.json();
+
+
+    console.log(
+      "전시대 참여자 API:",
+      data
+    );
+
+
+    /* -------------------------------------------------------
+       API 오류 확인
+    ------------------------------------------------------- */
+
+    if (
+      !data ||
+      data.success !== true
+    ) {
+
+      throw new Error(
+        data?.message ||
+        data?.error ||
+        "데이터를 가져오지 못했습니다."
+      );
+
+    }
+
+
+    /* -------------------------------------------------------
+       화면 출력
+    ------------------------------------------------------- */
+
+    renderData(data);
+
+
+  }
+
+  catch (error) {
+
+    console.error(
+      "데이터 로드 오류:",
+      error
+    );
+
+
+    app.innerHTML = `
+
+      <div class="error">
+
+        데이터를 불러오는 중
+        오류가 발생했습니다.
+
+        <br><br>
+
+        ${escapeHtml(error.message)}
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   전체 화면 출력
+========================================================= */
+
+function renderData(data) {
+
+
+  /* =======================================================
+     API 데이터 그대로 사용
+  ======================================================= */
+
+  const participants =
+    Array.isArray(data.participants)
+      ? data.participants
+      : [];
+
+
+  const otherParticipants =
+    Array.isArray(data.otherParticipants)
+      ? data.otherParticipants
+      : [];
+
+
+  const nonParticipants =
+    Array.isArray(data.nonParticipants)
+      ? data.nonParticipants
+      : [];
+
+
+  const references =
+    Array.isArray(data.references)
+      ? data.references
+      : [];
+
+
+  /* =======================================================
+     기준일
+======================================================= */
+
+  const referenceDate =
+    data.referenceDate || "2026.8.30 기준";
+
+
+  document.getElementById(
+    "referenceDate"
+  ).textContent =
+    referenceDate;
+
+
+  /* =======================================================
+     화면 HTML
+======================================================= */
+
+  let html = "";
+
+
+  /* =======================================================
+     참여자
+======================================================= */
+
+  html += `
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          참여자
+        </h2>
+
+        <div class="total-count">
+          ${participants.length}명
+        </div>
+
+      </div>
+
+
+      <div class="group-grid">
+
+  `;
+
+
+  GROUPS.forEach(
+    function(group) {
+
+      const people =
+        participants.filter(
+          function(person) {
+
+            return normalizeGroup(
+              person.group
+            ) === normalizeGroup(group);
+
+          }
+        );
+
+
+      html += `
+
+        <div class="group-card">
+
+          <div class="group-header">
+
+            <span class="group-name">
+              ${escapeHtml(group)}
+            </span>
+
+            <span class="group-count">
+              ${people.length}명
+            </span>
+
+          </div>
+
+
+          <div class="name-list">
+
+      `;
+
+
+      if (
+        people.length === 0
+      ) {
+
+        html += `
+
+          <div class="empty-message">
+            참여자가 없습니다.
+          </div>
+
+        `;
+
+      }
+
+      else {
+
+        people.forEach(
+          function(person) {
+
+            html += `
+
+              <div class="name">
+                ${escapeHtml(person.name)}
+              </div>
+
+            `;
+
+          }
+        );
+
+      }
+
+
+      html += `
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  html += `
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  /* =======================================================
+     타 회중 참여자
+  ======================================================= */
+
+  html += `
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          타 회중 참여자
+        </h2>
+
+        <div class="total-count">
+          ${otherParticipants.length}명
+        </div>
+
+      </div>
+
+
+      <div class="other-card">
+
+        <div class="name-list">
+
+  `;
+
+
+  if (
+    otherParticipants.length === 0
+  ) {
+
+    html += `
+
+      <div class="empty-message">
+        타 회중 참여자가 없습니다.
+      </div>
+
+    `;
+
+  }
+
+  else {
+
+    otherParticipants.forEach(
+      function(person) {
+
+        html += `
+
+          <div class="name">
+            ${escapeHtml(person.name)}
+          </div>
+
+        `;
+
+      }
+    );
+
+  }
+
+
+  html += `
+
+        </div>
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  /* =======================================================
+     미 참여자
+  ======================================================= */
+
+  html += `
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          미 참여자
+        </h2>
+
+        <div class="total-count">
+          ${nonParticipants.length}명
+        </div>
+
+      </div>
+
+
+      <div class="group-grid">
+
+  `;
+
+
+  GROUPS.forEach(
+    function(group) {
+
+      const people =
+        nonParticipants.filter(
+          function(person) {
+
+            return normalizeGroup(
+              person.group
+            ) === normalizeGroup(group);
+
+          }
+        );
+
+
+      html += `
+
+        <div class="group-card">
+
+          <div class="group-header">
+
+            <span class="group-name">
+              ${escapeHtml(group)}
+            </span>
+
+            <span class="group-count">
+              ${people.length}명
+            </span>
+
+          </div>
+
+
+          <div class="name-list">
+
+      `;
+
+
+      if (
+        people.length === 0
+      ) {
+
+        html += `
+
+          <div class="empty-message">
+            미 참여자가 없습니다.
+          </div>
+
+        `;
+
+      }
+
+      else {
+
+        people.forEach(
+          function(person) {
+
+            html += `
+
+              <div class="name">
+                ${escapeHtml(person.name)}
+              </div>
+
+            `;
+
+          }
+        );
+
+      }
+
+
+      html += `
+
+          </div>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  html += `
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  /* =======================================================
+     참고 사항
+  ======================================================= */
+
+  html += `
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          참고 사항
+        </h2>
+
+        <div class="total-count">
+          ${references.length}건
+        </div>
+
+      </div>
+
+
+      <div class="reference-card">
+
+        <div class="reference-list">
+
+  `;
+
+
+  if (
+    references.length === 0
+  ) {
+
+    html += `
+
+      <div class="empty-message">
+        참고 사항이 없습니다.
+      </div>
+
+    `;
+
+  }
+
+  else {
+
+    references.forEach(
+      function(reference) {
+
+        html += `
+
+          <div class="reference-item">
+            ${escapeHtml(reference)}
+          </div>
+
+        `;
+
+      }
+    );
+
+  }
+
+
+  html += `
+
+        </div>
+
+      </div>
+
+    </section>
+
+  `;
+
+
+  /* =======================================================
+     화면 적용
+  ======================================================= */
+
+  document.getElementById(
+    "app"
+  ).innerHTML =
+    html;
+
+}
+
+
+/* =========================================================
+   집단명 정리
+========================================================= */
+
+function normalizeGroup(group) {
+
+  return String(
+    group || ""
+  )
+  .replace(
+    /\s+/g,
+    ""
+  )
+  .trim();
+
+}
+
+
+/* =========================================================
+   HTML 문자 처리
+========================================================= */
+
+function escapeHtml(text) {
+
+  return String(
+    text ?? ""
+  )
+
+  .replace(
+    /&/g,
+    "&amp;"
+  )
+
+  .replace(
+    /</g,
+    "&lt;"
+  )
+
+  .replace(
+    />/g,
+    "&gt;"
+  )
+
+  .replace(
+    /"/g,
+    "&quot;"
+  )
+
+  .replace(
+    /'/g,
+    "&#039;"
+  );
+
+}
+
+
+/* =========================================================
+   뒤로가기
+========================================================= */
+
+function goBack() {
+
+  if (
+    window.history.length > 1
+  ) {
+
+    window.history.back();
+
+  }
+
+  else {
+
+    window.location.href =
+      "전시대관리자.html";
+
+  }
+
+}
+
+
+/* =========================================================
+   설정 기능
+========================================================= */
+
+const SETTINGS_THEME_KEY = "전시대참여자_theme";
+const SETTINGS_FONT_KEY = "전시대참여자_fontSize";
+
+function applySettings() {
+
+  const theme =
+    localStorage.getItem(SETTINGS_THEME_KEY) || "dark";
+
+  const fontSize =
+    Number(localStorage.getItem(SETTINGS_FONT_KEY)) || 100;
+
+  document.body.classList.toggle(
+    "light",
+    theme === "light"
+  );
+
+  document.body.style.setProperty(
+    "--font-scale",
+    fontSize / 100
+  );
+
+  document.body.style.zoom =
+    String(fontSize / 100);
+
+  document.getElementById("fontSizeValue").textContent =
+    fontSize + "%";
+
+  document.getElementById("darkButton").classList.toggle(
+    "active",
+    theme === "dark"
+  );
+
+  document.getElementById("lightButton").classList.toggle(
+    "active",
+    theme === "light"
+  );
+}
+
+function setTheme(theme) {
+
+  localStorage.setItem(
+    SETTINGS_THEME_KEY,
+    theme
+  );
+
+  applySettings();
+}
+
+function changeFontSize(amount) {
+
+  let fontSize =
+    Number(localStorage.getItem(SETTINGS_FONT_KEY)) || 100;
+
+  fontSize += amount;
+
+  if (fontSize < 80) fontSize = 80;
+  if (fontSize > 150) fontSize = 150;
+
+  localStorage.setItem(
+    SETTINGS_FONT_KEY,
+    fontSize
+  );
+
+  applySettings();
+}
+
+function toggleSettings() {
+
+  document.getElementById(
+    "settingsPanel"
+  ).classList.toggle("show");
+}
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function() {
+
+    applySettings();
+
+  }
+);
+
+document.addEventListener(
+  "click",
+  function(event) {
+
+    const panel =
+      document.getElementById("settingsPanel");
+
+    const button =
+      document.querySelector(".settings-button");
+
+    if (
+      panel &&
+      panel.classList.contains("show") &&
+      !panel.contains(event.target) &&
+      !button.contains(event.target)
+    ) {
+
+      panel.classList.remove("show");
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
