@@ -305,7 +305,7 @@ button {
   }
 }
 
-  /* 하단 고정 버튼 */
+/* 하단 고정 영역 */
 .bottom-bar {
   position: fixed;
   left: 0;
@@ -313,27 +313,21 @@ button {
   bottom: 0;
   z-index: 20;
   height: calc(66px + env(safe-area-inset-bottom));
-  padding: 0 16px env(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
   background: #18324a;
   border-top: 1px solid #ffffff40;
 }
 
-.bottom-bar button {
-  flex: 1;
-  max-width: 340px;
-  height: 46px;
-  border: 1px solid #ffffff40;
+/* 가운데 얇은 실선 */
+.bottom-line {
+  width: 100px;
+  height: 4px;
   border-radius: 10px;
-  background: #ffffff19;
-  color: white;
-  font-size: 16px;
-  font-weight: 700;
+  background: #ffffff;
 }
-
  
 /* =========================
    설정 창 - 밝은 화면
@@ -525,15 +519,7 @@ body.dark .record-theme-btn.active {
 </main>
 
 <div class="bottom-bar">
-
-  <button id="primaryBottomButton" onclick="handlePrimaryAction()">
-    추가
-  </button>
-
-  <button id="secondaryBottomButton" onclick="handleSecondaryAction()">
-    확인
-  </button>
-
+  <div class="bottom-line"></div>
 </div>
 
 <div class="toast" id="toast"></div>
