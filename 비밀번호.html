@@ -381,13 +381,26 @@ button {
   right: 0;
   bottom: 0;
   z-index: 20;
-  height: 44px;
+  height: 50px;
   padding-bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-around;
   background: #18324a;
   border-top: 1px solid #ffffff40;
+  border-right: none;
+  border-left: none;
+}
+
+.bottom-bar button {
+  height: 50px;
+  border: none;
+  border-right: 1px solid #888888;
+  border-radius: 0;
+}
+
+.bottom-bar button:last-child {
+  border-right: none;
 }
 
 /* 추가·확인 버튼 */
