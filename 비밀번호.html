@@ -687,11 +687,15 @@ body.dark .site-url-row .info-value a {
   display: none;
 }
 
-/* 아이디, 비번, 비고, 사이트 글자색 */
+/* 항목 이름만 회색 */
 body:not(.dark) .side-value-row .info-label,
-body:not(.dark) .side-value-row .info-value,
 body:not(.dark) .site-url-row .info-label {
-  color: #FFD700 !important;
+  color: #757575 !important;
+}
+
+/* 항목 내용은 검정 */
+body:not(.dark) .side-value-row .info-value {
+  color: #000000 !important;
 }
 
 /* 사이트 주소 링크 색상 */
