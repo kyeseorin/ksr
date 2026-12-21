@@ -254,13 +254,22 @@ button {
 
 /* 아이디와 비밀번호 */
 .side-value-row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.side-value-row .info-label {
+  flex-shrink: 0;
 }
 
 .side-value-row .info-value {
-  text-align: right;
   flex: 1;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
 }
 
 /* 사이트 주소 */
