@@ -382,25 +382,27 @@ button {
   bottom: 0;
   z-index: 20;
   height: 50px;
-  padding-bottom: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-around;
   background: #18324a;
-  border-top: 1px solid #ffffff40;
-  border-right: none;
-  border-left: none;
+  border: none;
 }
 
 .bottom-bar button {
   height: 50px;
+  padding: 0;
+  background: none;
   border: none;
-  border-right: 1px solid #888888;
   border-radius: 0;
+  box-shadow: none;
+  color: white;
+  cursor: pointer;
 }
 
-.bottom-bar button:last-child {
-  border-right: none;
+.bottom-bar button + button {
+  border-left: 1px solid #888888;
 }
 
 /* 추가·확인 버튼 */
