@@ -656,7 +656,17 @@ body.dark .entry-page .form-group label {
 body.dark .site-url-row .info-value a {
   color: #80bfff;
 }
-  
+
+/* 우측 스크롤 막대 숨기기 */
+.container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.container::-webkit-scrollbar {
+  display: none;
+}
+
 </style>
 </head>
 
