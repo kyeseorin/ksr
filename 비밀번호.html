@@ -1067,13 +1067,13 @@ function makeInfo(label, value, type) {
       : "https://" + String(value);
 
     displayValue = `
-      <a href="${escapehtml(url)}"
-         target="_blank"
-         rel="noopener noreferrer"style="text-decoration:none;"
-        style="text-decoration:none;"
-        ${escapehtml(value)}
-      </a>
-    `;
+  <a href="${escapehtml(url)}"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="text-decoration:none;">
+    ${escapehtml(value)}
+  </a>
+`;
 
     return `
       <div class="info-row site-url-row">
