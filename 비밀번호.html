@@ -84,7 +84,7 @@ body {
 
 .container {
   width: min(100% - 24px, 700px);
-  margin: 0 auto;
+  margin: 0 auto 0;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -1417,9 +1417,12 @@ function updateFontSize() {
 
   fontSizeDisplay.textContent = fontSize + "%";
 
+  const headerHeight = document.querySelector(".header").offsetHeight;
+  const scale = fontSize / 100;
+
   document.querySelectorAll(".container").forEach(function(container) {
     container.style.zoom = fontSize + "%";
-    container.style.marginTop = "20px";
+    container.style.marginTop = (headerHeight + 20) / scale + "px";
   });
 
   localStorage.setItem("passwordFontSize", fontSize);
