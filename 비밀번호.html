@@ -480,6 +480,84 @@ body.dark .record-theme-btn.active {
   color: white;
 }
 
+/* ID / PW 사용자 지정 드롭다운 */
+.input-dropdown {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.input-dropdown input {
+  flex: 1;
+  width: 0 !important;
+  min-width: 0;
+  padding-right: 12px !important;
+  border-radius: 9px 0 0 9px !important;
+}
+
+.dropdown-arrow {
+  flex-shrink: 0;
+  width: 46px;
+  min-height: 48px;
+  border: 1px solid #cbd5df;
+  border-left: none;
+  border-radius: 0 9px 9px 0;
+  background: #edf1f5;
+  color: #34495e;
+  font-size: 20px;
+}
+
+.dropdown-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 210px;
+  overflow-y: auto;
+  z-index: 3000;
+  background: white;
+  border: 1px solid #cbd5df;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.dropdown-list.show {
+  display: block;
+}
+
+.dropdown-option {
+  padding: 12px;
+  font-size: 16px;
+  border-bottom: 1px solid #edf1f5;
+  color: #253443;
+  cursor: pointer;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:active {
+  background: #e6edf4;
+}
+
+body.dark .dropdown-arrow {
+  background: #253541;
+  border-color: #526575;
+  color: white;
+}
+
+body.dark .dropdown-list {
+  background: #202a34;
+  border-color: #526575;
+}
+
+body.dark .dropdown-option {
+  color: #edf3f8;
+  border-color: #3a4855;
+}
+  
 /* 입력 화면 저장 버튼 */
 .entry-save-button {
   width: 100%;
@@ -550,20 +628,40 @@ body.dark .record-theme-btn.active {
     <input id="siteInput" type="text" placeholder="필수: 사이트 명">
   </div>
 
-  <div class="form-group">
-    <label>아이디(ID)</label>
-    <input id="idInput" type="text" placeholder="필수: ID">
-  </div>
+ <div class="form-group">
+  <label>아이디(ID)</label>
 
-  <div class="form-group">
+  <div class="input-dropdown">
+    <input
+      id="idInput"
+      type="text"
+      placeholder="필수: ID"
+      autocomplete="off">
+
+    <button type="button"
+      class="dropdown-arrow"
+      onclick="toggleDropdown('id')">▼</button>
+
+    <div class="dropdown-list" id="idDropdown"></div>
+  </div>
+</div>
+  
+ <div class="form-group">
   <label>비번(PW)</label>
-  <input
-    id="passwordInput"
-    type="text"
-    list="passwordOptions"
-    placeholder="필수: PW"
-    autocomplete="off">
-  <datalist id="passwordOptions"></datalist>
+
+  <div class="input-dropdown">
+    <input
+      id="passwordInput"
+      type="text"
+      placeholder="필수: PW"
+      autocomplete="off">
+
+    <button type="button"
+      class="dropdown-arrow"
+      onclick="toggleDropdown('password')">▼</button>
+
+    <div class="dropdown-list" id="passwordDropdown"></div>
+  </div>
 </div>
 
   <div class="form-group">
@@ -607,6 +705,66 @@ let records = [];
 // 수정 중인 행
 let editingRow = null;
 
+// 아이디 및 비밀번호 추천 목록
+let idOptions = [];
+let passwordOptions = [];
+
+// 드롭다운 표시
+function toggleDropdown(type) {
+
+  const list = document.getElementById(
+    type === "id" ? "idDropdown" : "passwordDropdown"
+  );
+
+  const options = type === "id" ? idOptions : passwordOptions;
+
+  document.querySelectorAll(".dropdown-list").forEach(item => {
+    if (item !== list) item.classList.remove("show");
+  });
+
+  if (list.classList.contains("show")) {
+    list.classList.remove("show");
+    return;
+  }
+
+  list.innerHTML = options.length
+    ? options.map(value => `
+        <div class="dropdown-option"
+          onclick="selectDropdownValue('${type}', this)"
+          data-value="${escapehtml(value)}">
+          ${escapehtml(value)}
+        </div>
+      `).join("")
+    : '<div class="dropdown-option">저장된 목록이 없습니다.</div>';
+
+  list.classList.add("show");
+}
+
+// 드롭다운 항목 선택
+function selectDropdownValue(type, element) {
+
+  const input = document.getElementById(
+    type === "id" ? "idInput" : "passwordInput"
+  );
+
+  input.value = element.dataset.value;
+
+  document.querySelectorAll(".dropdown-list").forEach(item => {
+    item.classList.remove("show");
+  });
+}
+
+// 바깥쪽 클릭 시 닫기
+document.addEventListener("click", function(event) {
+
+  if (!event.target.closest(".input-dropdown")) {
+    document.querySelectorAll(".dropdown-list").forEach(item => {
+      item.classList.remove("show");
+    });
+  }
+
+});
+  
 // JSONP 요청
 function request(params) {
 
@@ -670,14 +828,11 @@ async function loadData() {
 
     records = result.data || [];
 
-// 비밀번호 추천 목록 표시
-const passwordOptions =
-  document.getElementById("passwordOptions");
+// 아이디 추천 목록
+idOptions = result.idOptions || [];
 
-passwordOptions.innerHTML =
-  (result.passwordOptions || []).map(value =>
-    `<option value="${escapehtml(value)}"></option>`
-  ).join("");
+// 비밀번호 추천 목록
+passwordOptions = result.passwordOptions || [];
 
 renderList();
 
