@@ -265,16 +265,33 @@ button {
 
 /* 사이트 주소 */
 .site-url-row {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .site-url-row .info-label {
-  margin-bottom: 4px;
+  flex-shrink: 0;
 }
 
 .site-url-row .info-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
   text-align: left;
-  width: 100%;
+  text-overflow: clip;
+}
+
+.site-url-row .info-value a {
+  display: block;
+  color: #2675b9;
+  text-decoration: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
 }
 
 .copy-button {
