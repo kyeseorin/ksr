@@ -121,18 +121,16 @@ body {
   color: #253443;
 }
 
-.entry-page .form-group input,
-.entry-page .form-group textarea {
-  width: 100%;
   min-height: 48px;
   padding: 12px;
-  border: 5px solid #AEB6BF;
+  border: 1px solid #cbd5df;
   border-radius: 9px;
   background: white;
   color: #253443;
   font-size: 16px;
   font-family: inherit;
 }
+  
   min-height: 48px;
   padding: 12px;
   border: 1px solid #cbd5df;
@@ -714,7 +712,23 @@ body:not(.dark) .site-url-row .info-value a {
   color: #2675b9 !important;
   text-decoration: none !important;
 }
-  
+
+/* 내용이 입력된 항목 표시 */
+.entry-page .form-group input:not(:placeholder-shown),
+.entry-page .form-group textarea:not(:placeholder-shown) {
+  background: #E2F0E9;
+  border-color: #2E8B75;
+  color: #253443;
+}
+
+/* 어두운 화면 */
+body.dark .entry-page .form-group input:not(:placeholder-shown),
+body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
+  background: #29483D;
+  border-color: #2E8B75;
+  color: #edf3f8;
+}
+
 </style>
 </head>
 
