@@ -677,10 +677,13 @@ body.dark .site-url-row .info-value a {
   display: none;
 }
 
-.info-row .info-label,
-.info-row .info-value,
-.info-row .info-value a {
-  color: #0000FF !important;
+.side-value-row:not(.memo-row) .info-label,
+.side-value-row:not(.memo-row) .info-value,
+.site-url-row .info-label,
+.site-url-row .info-value,
+.site-url-row .info-value a {
+  color: #253443 !important;
+  text-decoration: none !important;
 }
 
 </style>
@@ -1067,7 +1070,7 @@ function makeInfo(label, value, type) {
       <a href="${escapehtml(url)}"
          target="_blank"
          rel="noopener noreferrer"
-         style="color:#0000FF;text-decoration:underline;"
+         style="color:#253443;text-decoration:none;"
         ${escapehtml(value)}
       </a>
     `;
@@ -1081,10 +1084,10 @@ function makeInfo(label, value, type) {
   }
 
   return `
-    <div class="info-row side-value-row">
-      <div class="info-label">${label}</div>
-      <div class="info-value">${displayValue}</div>
-    </div>
+    <div class="info-row side-value-row ${type === "memo" ? "memo-row" : ""}">
+  <div class="info-label">${label}</div>
+  <div class="info-value">${displayValue}</div>
+</div>
   `;
 }
 
