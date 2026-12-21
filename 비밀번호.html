@@ -385,51 +385,44 @@ button {
   padding: 0;
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   background: #18324a;
   border: none;
+  position: fixed;
 }
 
 .bottom-bar button {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 50%;
   height: 50px;
   padding: 0;
-  background: none;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   color: white;
-  cursor: pointer;
-}
-
-.bottom-bar button + button {
-  border-left: 1px solid #888888;
-}
-
-/* 추가·확인 버튼 */
-.bottom-bar button {
-  width: 40%;
-  height: 44px;
-  border-radius: 9px;
-  background: transparent;
-  color: white;
+  font-family: inherit;
   font-size: 22px;
   font-weight: 700;
-  transition: background-color 0.15s ease;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 버튼을 누를 때 색상 변화 */
 .bottom-bar button:active {
-  background: #426B8C;
+  background: transparent !important;
 }
 
-/* 가운데 회색 세로 실선 */
 .bottom-line {
-  display: block;
+  position: absolute;
+  left: 50%;
+  top: 0;
   width: 1px;
-  height: 28px;
+  height: 50px;
   background: #8b969f;
-  flex-shrink: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
  
 /* =========================
