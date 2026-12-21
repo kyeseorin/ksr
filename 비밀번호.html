@@ -677,11 +677,11 @@ body.dark .site-url-row .info-value a {
   display: none;
 }
 
-.side-value-row:not(.memo-row) .info-label,
-.side-value-row:not(.memo-row) .info-value,
-.site-url-row .info-label,
-.site-url-row .info-value,
-.site-url-row .info-value a {
+body:not(.dark) .side-value-row:not(.memo-row) .info-label,
+body:not(.dark) .side-value-row:not(.memo-row) .info-value,
+body:not(.dark) .site-url-row .info-label,
+body:not(.dark) .site-url-row .info-value,
+body:not(.dark) .site-url-row .info-value a {
   color: #253443 !important;
   text-decoration: none !important;
 }
@@ -1069,8 +1069,8 @@ function makeInfo(label, value, type) {
     displayValue = `
       <a href="${escapehtml(url)}"
          target="_blank"
-         rel="noopener noreferrer"
-         style="color:#253443;text-decoration:none;"
+         rel="noopener noreferrer"style="text-decoration:none;"
+        style="text-decoration:none;"
         ${escapehtml(value)}
       </a>
     `;
