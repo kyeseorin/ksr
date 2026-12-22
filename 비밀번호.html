@@ -732,10 +732,140 @@ body.dark .entry-page .form-group textarea:not(:placeholder-shown) {
   color: #edf3f8;
 }
 
+/* =========================
+   프로그램 시작 비밀번호 잠금 화면
+========================= */
+#appLockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #f4f6f8;
+  color: #253443;
+}
+
+#appLockScreen .lock-panel {
+  width: 100%;
+  max-width: 360px;
+  padding: 30px 22px;
+  border: 1px solid #d5dce3;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.12);
+  text-align: center;
+}
+
+#appLockScreen .lock-icon {
+  margin-bottom: 22px;
+  font-size: 58px;
+  line-height: 1;
+}
+
+#appLockScreen .lock-input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 2px solid #aeb6bf;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #253443;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 5px;
+  outline: none;
+}
+
+#appLockScreen .lock-input:focus {
+  border-color: #287f83;
+}
+
+#appLockScreen .remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #253443;
+}
+
+#appLockScreen .remember-row input {
+  width: 19px;
+  height: 19px;
+  accent-color: #287f83;
+}
+
+#appLockScreen .lock-submit {
+  width: 100%;
+  height: 50px;
+  border-radius: 9px;
+  background: #18324a;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+#appLockScreen .lock-error {
+  min-height: 22px;
+  margin-top: 12px;
+  color: #d32f2f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+body.dark #appLockScreen {
+  background: #171b22;
+  color: #edf3f8;
+}
+
+body.dark #appLockScreen .lock-panel {
+  background: #253541;
+  border-color: #526575;
+}
+
+body.dark #appLockScreen .lock-input {
+  background: #171b22;
+  border-color: #526575;
+  color: #edf3f8;
+}
+
+body.dark #appLockScreen .remember-row {
+  color: #edf3f8;
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- 프로그램 시작 비밀번호 잠금 화면 -->
+<div id="appLockScreen">
+  <div class="lock-panel">
+    <div class="lock-icon" aria-label="잠금">🔒</div>
+
+    <input
+      type="password"
+      id="appLockPassword"
+      class="lock-input"
+      placeholder="비밀번호 입력"
+      inputmode="numeric"
+      autocomplete="off"
+      aria-label="프로그램 비밀번호">
+
+    <label class="remember-row">
+      <input type="checkbox" id="rememberThisDevice">
+      <span>이 기기에 비밀번호 저장</span>
+    </label>
+
+    <button type="button" class="lock-submit" onclick="unlockApp()">확인</button>
+    <div id="appLockError" class="lock-error" aria-live="polite"></div>
+  </div>
+</div>
 
 <header class="header">
   <div class="head-inner">
@@ -1516,8 +1646,75 @@ fontPlus.addEventListener("click", function() {
 setTheme(localStorage.getItem("passwordTheme") || "light");
 updateFontSize();
 
-// 최초 실행
-document.addEventListener("DOMContentLoaded", loadData);
+// 프로그램 잠금 비밀번호
+const APP_UNLOCK_PASSWORD = "2925";
+const APP_SESSION_KEY = "passwordAppAuthenticated";
+const APP_REMEMBER_KEY = "passwordAppRememberDevice";
+
+// 잠금 해제
+function unlockApp() {
+  const input = document.getElementById("appLockPassword");
+  const remember = document.getElementById("rememberThisDevice");
+  const error = document.getElementById("appLockError");
+
+  if (input.value !== APP_UNLOCK_PASSWORD) {
+    error.textContent = "비밀번호가 올바르지 않습니다.";
+    input.value = "";
+    input.focus();
+    return;
+  }
+
+  // 현재 탭에서 사용하는 동안 다시 묻지 않음
+  sessionStorage.setItem(APP_SESSION_KEY, "1");
+
+  // 체크한 경우 다음 실행부터 자동 진입
+  if (remember.checked) {
+    localStorage.setItem(APP_REMEMBER_KEY, "1");
+  }
+
+  openPasswordProgram();
+}
+
+// 잠금 화면을 닫고 기존 프로그램 시작
+function openPasswordProgram() {
+  const lockScreen = document.getElementById("appLockScreen");
+
+  if (lockScreen) {
+    lockScreen.style.display = "none";
+  }
+
+  loadData();
+}
+
+// 최초 실행 시 인증 여부 확인
+function initializePasswordLock() {
+  const isRemembered =
+    localStorage.getItem(APP_REMEMBER_KEY) === "1";
+
+  const isAuthenticated =
+    sessionStorage.getItem(APP_SESSION_KEY) === "1";
+
+  if (isRemembered || isAuthenticated) {
+    openPasswordProgram();
+    return;
+  }
+
+  document.getElementById("appLockPassword").focus();
+}
+
+// Enter 키로 확인 가능
+document.addEventListener("DOMContentLoaded", function() {
+  const passwordInput =
+    document.getElementById("appLockPassword");
+
+  passwordInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      unlockApp();
+    }
+  });
+
+  initializePasswordLock();
+});
 
 </script>
 
