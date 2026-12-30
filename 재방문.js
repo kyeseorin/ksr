@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // =========================
 
    const SCRIPT_URL =
-   "https://script.google.com/macros/s/AKfycbzC4DNjcAYFWSpPlEwvSrInOr4zJcUx1765wv7EhTKt1HlX8MHcyl4OK0ZS5d0vh-U61Q/exec";
+    "https://script.google.com/macros/s/AKfycbwU2KN_lvqC5cGHnHDlx09KnAUHm4GMfkjxJ2ztruonZiqtf2XufRpj8W6W1C-JUcPS/exec";
 
   // =========================
   // 집주인 목록 불러오기
@@ -853,8 +853,7 @@ function getAddressCoordinates(address) {
       .trim()
       .replace(/\s+/g, " ");
 
-    const searchAddress =
-      "서울특별시 성북구 " + normalizedAddress;
+   const searchAddress = normalizedAddress;
 
     kakaoGeocoder.addressSearch(
       searchAddress,
@@ -899,13 +898,13 @@ function createNumberIcon(number, position, onClick) {
 
   content.textContent = number;
 
-  content.style.width = "26px";
-  content.style.height = "26px";
+  content.style.width = "22px";
+  content.style.height = "22px";
   content.style.borderRadius = "50%";
   content.style.background = "#234563";
   content.style.border = "1px solid #ffffff";
   content.style.color = "#ffffff";
-  content.style.fontSize = "20px";
+  content.style.fontSize = "16px";
   content.style.fontWeight = "700";
   content.style.display = "flex";
   content.style.alignItems = "center";
@@ -1791,22 +1790,6 @@ memoInput.id = "editOwnerMemo";
 
       try {
 
-        // 기존 방문 기록은 그대로 보존
-        const visits = [];
-
-       for (let i = 10; i < record.length; i++) {
-
-          const visitValue = String(record[i] || "").trim();
-
-          if (!visitValue) continue;
-
-          const parts = visitValue.split(/\r?\n/);
-
-          visits.push({
-            date: parts.shift().trim(),
-            content: parts.join("\n").trim()
-          });
-        }
 
         // 사진 변환
         let photoData = "";
@@ -1848,10 +1831,7 @@ memoInput.id = "editOwnerMemo";
           ownerPhone: phoneInput.value,
           ownerMemo: memoInput.value,
 
-          // 기존 방문 기록 유지
-          visits: visits,
-
-          photo: photoData
+         photo: photoData
         };
 
         const response = await fetch(SCRIPT_URL, {
