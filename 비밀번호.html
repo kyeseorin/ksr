@@ -1393,6 +1393,9 @@ function showEntryPage() {
 document.querySelector(".bottom-bar").classList.add("entry-mode");
 document.getElementById("entryPage").scrollTop = 0;
 document.getElementById("primaryBottomButton").onclick = saveRecord;
+const saveButton = document.querySelector(".entry-save-button");
+saveButton.textContent = "저장";
+saveButton.disabled = false;
 document.getElementById("secondaryBottomButton").onclick = showMainList;
 }
   
@@ -1507,16 +1510,12 @@ button.textContent = "저장 중...";
 
     alert(error.message);
 
-  } finally {
+    } finally {
 
     button.disabled = false;
-
-    if (document.getElementById("entryPage").style.display !== "none") {
-      button.textContent = "저장";
-    }
+    button.textContent = "저장";
 
   }
-
 }
 
 // 삭제
